@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>HAPACT — Dataset Examples</title>
+  <style>
+    :root{color-scheme:light;font-family:Inter,Arial,sans-serif;color:#25332d;background:#fff}
+    *{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:hidden}
+    .viewer-wrap{padding:20px 6px 10px}
+    .container.is-max-desktop{max-width:100%;width:100%;margin:0 auto}
+    #hapact-demo{padding:0}#hapact-demo .demo-video{min-height:220px}#hapact-demo .demo-mesh{border:1px solid #e8eee8}
+    #hapact-demo .demo-panels{gap:12px!important}
+    #hapact-demo button.button{background:#fff;border:1px solid #d9e2dc;border-radius:5px;color:#394a40;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer}
+    #hapact-demo button.button:disabled{opacity:.5;cursor:wait}
+    #hapact-demo button.button:hover:not(:disabled){background:#f5f7f5}
+    #hapact-demo .demo-query{font-size:14px;font-weight:500}
+    .fallback{display:none;padding:36px 18px;text-align:center;color:#65766d;font-size:13px;line-height:1.7}
+    .fallback a{color:#24694f;text-underline-offset:3px}
+    .loading{padding:44px 20px;text-align:center;color:#64746b;font-size:12px}
+    @media(max-width:640px){.viewer-wrap{padding:24px 2px 8px}#hapact-demo .demo-video{min-height:170px}#hapact-demo .demo-query{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main class="viewer-wrap">
+    <div class="loading" id="loading">Loading the HAPACT dataset viewer…</div>
+    <div id="viewer-stage"></div>
+    <div class="fallback" id="fallback" role="status">The embedded viewer could not be loaded here.<br>
+      <a href="https://hapact.hcitech.org/#hapact-demo" target="_blank" rel="noopener noreferrer">Open the original interactive examples ↗</a>
+    </div>
+  </main>
+  <script>
+    // The original page is never inserted as a whole. Only its #hapact-demo,
+    // inline demo styling, annotation JSON, SMPL-X mesh and viewer module are reused.
+    // Source: https://github.com/HCI-Tech-Lab/HAPACT (HCI Tech Lab).
+    async function bootDemo() {
+      if (!/^https?:$/.test(location.protocol)) throw new Error('Embedded YouTube requires HTTP(S) origin; open via a web server.');
+      const sources = [
+        'https://cdn.jsdelivr.net/gh/HCI-Tech-Lab/HAPACT@main/index.html',
+        'https://raw.githubusercontent.com/HCI-Tech-Lab/HAPACT/main/index.html'
+      ];
+      let html;
+      for (const url of sources) {
+        try {
+          const r = await fetch(url, {mode:'cors',cache:'force-cache'});
+          if (r.ok) { html = await r.text(); break; }
+        } catch (e) { /* Try the next verified source. */ }
+      }
+      if (!html) throw new Error('Source unavailable (network / CORS)');
+      const source = new DOMParser().parseFromString(html, 'text/html');
+      const demo = source.getElementById('hapact-demo');
+      const mesh = source.getElementById('smplx-base64');
+      const examples = source.getElementById('hapact-example-data');
+      const script = Array.from(source.querySelectorAll('script[type="module"]')).find(s=>s.textContent.includes('function setupMesh'));
+      const style = Array.from(source.querySelectorAll('style')).find(s=>s.textContent.includes('#hapact-demo .demo-panels'));
+      if (!demo || !mesh || !examples || !script || !style) throw new Error('Original viewer structure changed');
+      const originalCSS = document.createElement('style'); originalCSS.textContent = style.textContent;
+      document.head.appendChild(originalCSS);
+      document.getElementById('viewer-stage').appendChild(demo);
+      for (const sourceScript of [mesh, examples]) {
+        const node = document.createElement('script');
+        node.id = sourceScript.id;
+        node.type = sourceScript.type;
+        node.textContent = sourceScript.textContent;
+        document.body.appendChild(node);
+      }
+      document.getElementById('loading').remove();
+      const module = document.createElement('script');
+      module.type='module'; module.textContent=script.textContent.replace(
+        'playsinline: 1, rel: 0, origin: location.origin',
+        'playsinline: 1, rel: 0, origin: location.origin, widget_referrer: document.referrer || location.href'
+      );
+      document.body.appendChild(module);
+      const tellParent = () => {
+        if (window.parent===window) return;
+        window.parent.postMessage({type:'hapact-viewer-height',height:Math.ceil(document.body.scrollHeight)},location.origin);
+      };
+      new ResizeObserver(tellParent).observe(document.querySelector('.viewer-wrap'));
+      setTimeout(tellParent,500);
+    }
+    bootDemo().catch(error=>{
+      document.getElementById('loading')?.remove();
+      document.getElementById('fallback').style.display='block';
+      console.warn('HAPACT viewer:',error);
+    });
+  </script>
+</body>
+</html>

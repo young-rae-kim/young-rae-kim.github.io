@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Youngrae Kim — Multimodal AI, Video Understanding, Haptics, and Human-Computer Interaction researcher at KAIST.">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta property="og:title" content="Youngrae Kim — Research Portfolio">
+  <meta property="og:description" content="Multimodal AI, Video Understanding, Haptics and HCI. Selected research, publications and interactive demos.">
+  <title>Youngrae Kim — Research Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f8faf8;--paper:#fff;--ink:#17252a;--muted:#627074;--subtle:#879194;--line:#e2e9e5;--green:#177965;--green-deep:#0c5547;--green-soft:#edf6f1;--shadow:0 19px 48px rgba(27,55,42,.055);--radius:17px;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;color:var(--ink);background:var(--bg);font-family:'DM Sans',Arial,sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;width:100%;height:100%;object-fit:cover}::selection{background:#c7eddb;color:#113e33}
+    .shell{max-width:var(--max);margin:0 auto;padding:0 34px}.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--green);font-weight:700}.header{position:sticky;top:0;z-index:25;background:rgba(248,250,248,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,233,229,.8)}
+    .header-inner{height:74px;display:flex;align-items:center;gap:30px;justify-content:space-between}.logo{font:800 18px 'Manrope',sans-serif;letter-spacing:-.06em}.logo em{color:var(--green);font-style:normal}.nav{display:flex;align-items:center;gap:30px;font-size:12px;font-weight:700;color:#52615f}.nav a:hover{color:var(--green)}.nav .nav-cv{padding:10px 15px;border:1px solid #c7d8cf;border-radius:8px;color:var(--green-deep)}.menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:6px 10px;color:var(--ink)}
+    .hero{position:relative;padding:105px 0 74px;overflow:hidden}.hero:after{content:"";position:absolute;width:430px;height:430px;right:-165px;top:-190px;border-radius:50%;border:1px solid #d2e5d9;box-shadow:0 0 0 55px rgba(207,233,215,.12),0 0 0 112px rgba(207,233,215,.10);pointer-events:none}
+    .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.58fr .83fr;gap:48px;align-items:center}.hero h1{font:800 clamp(48px,6.1vw,79px)/1.04 'Manrope',sans-serif;letter-spacing:-.079em;margin:17px 0 20px}.hero h1 span{color:var(--green)}.hero-lede{font:600 clamp(19px,2.2vw,27px)/1.39 'Manrope',sans-serif;letter-spacing:-.035em;max-width:735px;margin:0}.hero-sub{font-size:14px;color:var(--muted);max-width:610px;margin:20px 0 27px}.actions{display:flex;flex-wrap:wrap;gap:10px}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #cbd8d1;padding:10px 15px;font-size:12px;font-weight:700;border-radius:9px;transition:all .2s;white-space:nowrap;background:#fff}.pill.primary{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}.pill:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,84,67,.09)}.pill .arrow{opacity:.75}
+    .hero-side{padding:27px 24px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.hero-side-label{font-size:11px;letter-spacing:.11em;color:var(--subtle);text-transform:uppercase;font-weight:700}.hero-side h3{font:700 17px/1.43 'Manrope',sans-serif;letter-spacing:-.04em;margin:12px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{font-size:10px;padding:7px 9px;color:#3e6859;background:var(--green-soft);border-radius:6px;font-weight:700}.hero-side-footer{margin-top:25px;border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--muted)}
+    .section{padding:64px 0}.section-title-row{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}.section h2{font:800 clamp(29px,3vw,39px)/1.14 'Manrope',sans-serif;letter-spacing:-.065em;margin:9px 0 0}.section-desc{font-size:13px;color:var(--muted);max-width:470px}.section-rule{height:1px;background:var(--line)}
+    .featured{display:grid;gap:23px}.feature{display:grid;grid-template-columns:.94fr 1.06fr;min-height:362px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}.feature.media-right .feature-media{order:2}.feature-media{position:relative;overflow:hidden;background:#e9eee9}.feature-media img{transition:transform .45s ease;position:relative;z-index:1}.feature-media .schematic{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 65% 35%,#d7e9e0 0,#eaf0ea 50%,#dde9e0 100%);color:#1d5b4a;overflow:hidden}.schematic .schem-meta{font-size:10px;letter-spacing:.14em;font-weight:800}.schematic .schem-main{font:800 38px/1.12 Manrope,Arial,sans-serif;letter-spacing:-.07em}.schematic .schem-bottom{font-size:10px;font-weight:700;letter-spacing:.05em}.schematic .schem-circle{position:absolute;right:-70px;bottom:-70px;width:270px;height:270px;border:1px solid rgba(20,107,77,.24);border-radius:50%;box-shadow:0 0 0 40px rgba(32,129,93,.055),0 0 0 84px rgba(32,129,93,.045)}.feature:hover .feature-media img{transform:scale(1.035)}.feature-media:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,23,22,.14),transparent 55%);pointer-events:none}.feature-media .img-note{position:absolute;bottom:17px;left:18px;color:#fff;font-size:10px;font-weight:700;z-index:1;background:rgba(11,40,38,.5);backdrop-filter:blur(5px);padding:5px 9px;border-radius:5px}.feature-copy{padding:32px 38px 29px;display:flex;flex-direction:column}.feature-copy .venue{font-size:10px;font-weight:700;color:var(--green);letter-spacing:.11em;text-transform:uppercase}.feature-copy h3{font:800 clamp(20px,2.5vw,27px)/1.24 'Manrope',sans-serif;letter-spacing:-.055em;margin:14px 0 11px}.feature-copy p{font-size:12.5px;color:#526360;margin:0 0 17px}.role{padding:12px 14px;border-left:2px solid #75b39a;background:#f5faf7;font-size:11.5px;color:#53645e;margin:0 0 19px}.role strong{color:var(--ink)}.feature-copy .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.mini-link{border:1px solid #d9e5de;border-radius:7px;padding:7px 10px;font-size:10px;font-weight:700;color:#416a5d;background:#fff}.mini-link:hover{color:#fff;background:var(--green);border-color:var(--green)}.feature-wide{grid-template-columns:1fr}.stats{display:flex;gap:20px;flex-wrap:wrap;padding-top:16px;padding-bottom:21px;border-top:1px solid var(--line)}.stat strong{font:800 19px 'Manrope',sans-serif;letter-spacing:-.06em;display:block}.stat span{font-size:10px;color:var(--muted)}
+    .demo-accordion{margin-top:17px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}.demo-accordion summary{list-style:none;display:flex;gap:20px;align-items:center;justify-content:space-between;cursor:pointer;padding:21px 25px;user-select:none}.demo-accordion summary::-webkit-details-marker{display:none}.summary-icon{display:grid;place-items:center;border:1px solid #c9ddd2;border-radius:9px;color:var(--green);width:34px;height:34px;flex:none;transition:transform .2s}.demo-accordion[open] .summary-icon{transform:rotate(180deg)}.demo-accordion summary strong{font:800 14px 'Manrope',sans-serif;letter-spacing:-.03em}.demo-accordion summary small{display:block;font-size:11px;color:var(--muted);margin-top:4px}.demo-body{border-top:1px solid var(--line);padding:23px 25px 28px}.demo-note{font-size:11px;color:var(--muted);margin:0 0 17px}.iframe-shell{height:650px;background:#f1f4f1;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}.iframe-shell iframe{width:100%;height:100%;border:0;background:#fff}.demo-help{font-size:11px;margin:15px 0 0;color:var(--muted)}.demo-help a{color:var(--green);text-decoration:underline;text-underline-offset:3px}.ftv-video{position:relative;aspect-ratio:16/9;background:#142621;border-radius:14px;overflow:hidden;margin:19px 0}.ftv-video iframe{width:100%;height:100%;border:0}.placeholder{background:linear-gradient(135deg,#d7e8de,#f0f5f0);height:100%;display:grid;place-items:center;padding:30px;color:var(--green-deep);font:800 24px 'Manrope',sans-serif;letter-spacing:-.07em;text-align:center}
+    .pub-list{display:grid;gap:0}.pub{display:grid;grid-template-columns:80px 1fr auto;gap:20px;align-items:start;padding:23px 0;border-bottom:1px solid var(--line)}.pub:first-child{border-top:1px solid var(--line)}.pub .date{font:800 11px 'Manrope',sans-serif;color:var(--green);padding-top:4px}.pub h3{font:700 14px/1.5 'Manrope',sans-serif;margin:0 0 6px;letter-spacing:-.02em}.pub p{font-size:11.5px;color:var(--muted);margin:0}.pub .pub-ref{font-size:10px;color:var(--green);font-weight:700;border:1px solid #cee0d5;border-radius:6px;padding:7px 11px;white-space:nowrap}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filter{cursor:pointer;background:#fff;border:1px solid #dae7df;padding:8px 12px;font-size:11px;border-radius:8px;color:#62716d}.filter[aria-pressed="true"]{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.project{padding:25px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;min-height:214px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.project:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.project[hidden]{display:none}.project .tag{color:var(--green);font-size:10px;letter-spacing:.08em;font-weight:700;text-transform:uppercase}.project h3{font:800 17px/1.35 'Manrope',sans-serif;letter-spacing:-.04em;margin:15px 0 8px}.project p{font-size:12px;color:var(--muted);margin:0 0 15px}.project a{font-size:11px;color:var(--green);font-weight:700;margin-top:auto}.project .meta{margin-top:auto;color:#82918b;font-size:10px}
+    .lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.lower-grid h3{font:800 20px 'Manrope',sans-serif;letter-spacing:-.045em;margin:0 0 15px}.line-item{padding:15px 0;border-bottom:1px solid var(--line)}.line-item strong{font-size:12px;display:block}.line-item span{font-size:11px;color:var(--muted)}.skills{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.skill{background:#eaf4ec;color:#4c7160;font-size:10px;padding:6px 8px;border-radius:6px;font-weight:600}
+    .footer{margin-top:35px;padding:32px 0 44px;border-top:1px solid var(--line)}.footer-inner{display:flex;gap:20px;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.footer a{color:var(--green);font-weight:700}.fade{opacity:0;transform:translateY(17px);transition:opacity .6s,transform .6s}.fade.in{opacity:1;transform:none}
+    @media (max-width:900px){.hero-inner{grid-template-columns:1fr;gap:25px}.hero-side{max-width:590px}.feature{grid-template-columns:1fr}.feature.media-right .feature-media{order:0}.feature-media{height:300px}.feature-copy{padding:30px}.iframe-shell{height:620px}}
+    @media (max-width:650px){.shell{padding:0 20px}.header-inner{height:64px}.menu-toggle{display:block}.nav{display:none;position:absolute;left:0;top:64px;width:100%;background:var(--paper);padding:20px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:14px}.nav.open{display:flex}.hero{padding:75px 0 48px}.hero h1{font-size:51px}.hero-side{padding:22px}.section{padding:49px 0}.section-title-row{display:block}.section-desc{margin:13px 0 0}.feature-media{height:235px}.feature-copy{padding:24px}.pub{grid-template-columns:43px 1fr;gap:9px}.pub .pub-ref{grid-column:2;width:max-content}.projects,.lower-grid{grid-template-columns:1fr}.lower-grid{gap:34px}.demo-accordion summary{padding:17px}.demo-body{padding:14px}.iframe-shell{height:540px}.footer-inner{display:block}.footer-inner div+div{margin-top:8px}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.fade{opacity:1;transform:none}}
+
+    :root{--bg:#fbfcfa;--paper:#fff;--ink:#172422;--muted:#68726e;--subtle:#8b958f;--line:#e7ece7;--green:#216b57;--green-deep:#174f40;--green-soft:#f2f6f2;--shadow:none;--radius:10px;--max:1050px}
+    body{line-height:1.55} .header{background:rgba(251,252,250,.94);border-bottom:1px solid var(--line)}
+    .header-inner{height:69px}.logo{font-size:15px;font-weight:700;letter-spacing:-.04em}.nav{gap:27px;font-size:12px;font-weight:600}
+    .hero{padding:89px 0 84px;overflow:visible}.hero:after{display:none}
+    .hero-inner{grid-template-columns:minmax(0,1fr) 186px;gap:80px;align-items:center}
+    .hero h1{font:750 clamp(40px,5.1vw,62px)/1.15 'Manrope',sans-serif;letter-spacing:-.065em;margin:0 0 12px}
+    .hero h1 span{color:var(--green)}.hero-status{font-size:14px;margin:0 0 29px;color:var(--muted)}
+    .hero-lede{font:500 clamp(20px,2.45vw,28px)/1.5 'Manrope',sans-serif;letter-spacing:-.03em;max-width:680px;margin:0}
+    .hero-links{gap:25px;margin-top:29px}.hero-links a{font-size:12px;font-weight:700;color:var(--green);border-bottom:1px solid transparent;padding-bottom:3px}.hero-links a:hover{border-color:var(--green)}
+    .hero-photo{position:relative;align-self:center;aspect-ratio:3 / 4;border-radius:8px;overflow:hidden;background:#e7ede7;box-shadow:none}
+    .hero-photo img{position:relative;z-index:1;object-fit:cover;object-position:center 20%;background:#e7ede7}
+    .hero-photo-fallback{position:absolute;inset:0;display:grid;place-items:center;font:700 42px 'Manrope',sans-serif;color:#708c7d}
+    .section{padding:62px 0 20px}.section-title-row{margin:0 0 30px}.section h2{font:700 clamp(24px,2.8vw,30px)/1.2 'Manrope',sans-serif;letter-spacing:-.05em;margin:0}
+    .featured{gap:0}.feature{grid-template-columns:.95fr 1.05fr;min-height:285px;box-shadow:none;border-radius:10px;margin:0;background:#fff}
+    .feature-media{min-height:285px;background:#f1f4f1;display:flex;align-items:center;justify-content:center;padding:12px}.feature-media img{object-fit:contain;max-width:100%;max-height:290px;height:auto}
+    .feature-media:after{display:none}.feature-copy{padding:28px 32px 25px}
+    .feature-copy .venue{font-size:11px;letter-spacing:.015em;text-transform:none;font-weight:700}
+    .feature-copy h3{font-size:clamp(17px,2.1vw,22px);letter-spacing:-.042em;line-height:1.4;margin:10px 0 17px}
+    .feature-copy p.contribution{font-size:12.5px;line-height:1.65;color:#64736b;margin:0 0 19px}
+    .feature-copy .links{gap:16px}.mini-link{font-size:11px;background:none;border:0;border-bottom:1px solid #9eb4a7;border-radius:0;padding:2px 0 3px;color:var(--green-deep)}.mini-link:hover{color:var(--green);background:none;border-color:var(--green)}
+    .stats{gap:20px;border:0;padding:0;margin:0 0 20px}.stats span{font-size:11px;color:var(--muted)}.stats strong{font-size:12px;color:var(--ink)}
+    .demo-accordion{margin:10px 0 26px;border-radius:9px;box-shadow:none}.demo-accordion summary{padding:17px 21px}.demo-accordion summary strong{font:700 12px 'Manrope',sans-serif}.demo-accordion summary small{font-size:11px;margin-top:2px}
+    .summary-icon{border:none;font-size:16px;width:23px;height:23px}.example-count{font-size:11px;font-weight:500;color:var(--muted)}
+    .pub{grid-template-columns:55px 1fr auto;gap:15px;padding:17px 0}.pub h3{font-size:13px;line-height:1.4;margin-bottom:4px}.pub p{font-size:10.5px}.pub .pub-ref{border:0;border-bottom:1px solid #b9c8be;border-radius:0;padding:0;font-size:11px}
+    .projects{grid-template-columns:1fr;gap:0}.project{padding:17px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:unset;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;background:transparent;box-shadow:none!important;transform:none!important}
+    .project:first-child{border-top:1px solid var(--line)}.project .tag{grid-column:1/-1;color:var(--muted);font-size:10px;letter-spacing:0;text-transform:none;font-weight:500}
+    .project h3{grid-column:1;grid-row:auto;font-size:14px;margin:5px 0;line-height:1.4;font-weight:700}.project p{grid-column:1;font-size:11px;margin:0;color:var(--muted)}
+    .project a{grid-column:2;grid-row:2/span 2;align-self:center;font-size:11px;border-bottom:1px solid #b9c8be;padding-bottom:2px;white-space:nowrap}
+    .lower-grid{gap:45px}.lower-grid h3{font-size:16px}.line-item{padding:12px 0}.skills{margin-top:12px}.skill{font-size:10px;background:transparent;border:1px solid #dbe5dc;border-radius:4px;color:#5c7364}
+    .media-fallback{font-size:15px;color:var(--muted);text-align:center;padding:30px}
+    .footer{margin-top:60px;padding:23px 0 30px}.fade{transform:translateY(9px);transition:opacity .45s,transform .45s}
+    @media(max-width:900px){.hero-inner{grid-template-columns:1fr 160px;gap:35px}.feature{grid-template-columns:1fr 1.08fr}.feature-media{min-height:265px}.feature.media-right .feature-media{order:0}}
+    @media(max-width:650px){.hero{padding:56px 0 52px}.hero-inner{grid-template-columns:minmax(0,1fr) 104px;gap:17px;align-items:start}.hero h1{font-size:clamp(31px,7.8vw,46px);margin:1px 0 9px}.hero-status{font-size:11px;margin-bottom:17px}.hero-lede{font-size:clamp(15px,3.7vw,19px);line-height:1.45}.hero-photo{margin-top:4px}.hero-links{gap:14px;margin-top:23px}.hero-links a{font-size:11px}.section{padding:43px 0 18px}.section-title-row{margin-bottom:22px}.feature{grid-template-columns:1fr}.feature-media{height:auto;min-height:unset;aspect-ratio:16/9}.feature-media img{max-height:220px}.feature-copy{padding:23px}.feature-copy h3{font-size:19px}.feature-copy .links{gap:12px}.pub{grid-template-columns:42px 1fr}.pub .pub-ref{grid-column:2}.lower-grid{gap:28px}.project{grid-template-columns:1fr}.project a{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}.hero-photo-fallback{font-size:25px}.footer{margin-top:40px}}
+
+    /* v3: quiet typography and academic news */
+    .hero-lede{font-weight:500;letter-spacing:-.045em}
+    .hero-photo{border-radius:5px;border:1px solid #e1e6e2;box-shadow:none;position:relative;overflow:hidden}
+    .hero-photo img{height:100%;width:100%;object-fit:cover;object-position:center top;display:block}
+    .photo-link-pending{position:absolute;z-index:2;inset:auto 0 0;display:flex;justify-content:center;align-items:center;height:44px;color:white;background:rgba(29,36,39,.82);font-size:12px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s;pointer-events:none}
+    .hero-photo:hover .photo-link-pending,.hero-photo:focus-within .photo-link-pending{opacity:1;transform:translateY(0)}
+    .news-section{padding-top:39px;padding-bottom:2px}
+    .news-list{max-width:960px}
+    .news-item{display:grid;grid-template-columns:94px minmax(0,1fr);gap:22px;padding:12px 0;border-bottom:1px solid #e8eeea;font-size:13px;line-height:1.6}
+    .news-item:first-child{border-top:1px solid #e8eeea}
+    .news-item time{color:#76857d;font-size:11px;white-space:nowrap;padding-top:2px}
+    .news-item p{margin:0;color:#384942}
+    .news-item a{color:var(--green-deep);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c7dcd0}
+    .source-line{text-align:right;font-size:11px;color:var(--muted);padding-top:12px}
+    .source-line a{text-decoration:underline;text-underline-offset:2px;color:var(--green-deep)}
+    .demo-accordion summary strong{font-weight:700;font-size:13px;letter-spacing:-.015em}
+    .demo-accordion summary small{font-size:11px;color:#66756c}
+    .iframe-shell{height:690px}
+    .ftv-video{margin:4px 0 12px;background:#111}
+    @media(max-width:650px){.news-section{padding-top:18px}.news-item{grid-template-columns:69px minmax(0,1fr);gap:13px;font-size:12px}.news-item time{font-size:10px}.iframe-shell{height:765px}}
+
+    .project.with-thumb{grid-template-columns:72px minmax(0,1fr) auto;column-gap:18px}
+    .project.with-thumb .project-thumb{width:72px;height:65px;object-fit:contain;border:1px solid #e8ede8;background:#fafbfa;border-radius:3px;grid-row:1/4;grid-column:1}
+    .project.with-thumb .tag{grid-column:2;grid-row:1}
+    .project.with-thumb h3{grid-column:2;grid-row:2}
+    .project.with-thumb p{grid-column:2;grid-row:3}
+    .project.with-thumb>a{grid-column:3;grid-row:2/4}
+    @media(max-width:650px){.project.with-thumb{grid-template-columns:54px minmax(0,1fr)}.project.with-thumb .project-thumb{width:54px;height:58px}.project.with-thumb>a{grid-column:2;grid-row:4}}
+
+    .ftv-media{position:relative;background:#f4f6f4;min-height:268px}
+    .ftv-image-fallback{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:7px;background:#f4f6f4;color:#47564d;text-align:center;padding:18px}
+    .ftv-image-fallback span{font:600 16px/1.4 'Manrope',Arial,sans-serif;letter-spacing:-.025em}
+    .ftv-image-fallback small{font-size:11px;color:#7b877f}
+    .ftv-media img{position:relative;z-index:1;height:100%;width:100%;object-fit:contain;background:transparent}
+
+    /* v4: linked portrait, minimal visual assets extracted from supplied project reports */
+    .photo-link{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(to top,rgba(20,32,29,.70) 0%,transparent 48%);color:#fff;opacity:0;transition:opacity .2s ease}
+    .photo-link span{font-size:12px;font-weight:600;letter-spacing:.015em;margin-bottom:15px;transform:translateY(5px);transition:transform .2s ease}
+    .photo-link:hover,.photo-link:focus-visible{opacity:1}
+    .photo-link:hover span,.photo-link:focus-visible span{transform:translateY(0)}
+    @media(hover:none){.photo-link{opacity:1;background:linear-gradient(to top,rgba(20,32,29,.60) 0%,transparent 28%)}.photo-link span{font-size:10px;margin-bottom:8px;transform:none}}
+    /* Profile portrait: switch to the lab's casual headshot on hover/focus. */
+    .hero-photo img.casual-portrait{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;pointer-events:none;transition:opacity .24s ease}
+    .hero-photo:hover img.casual-portrait,.hero-photo:focus-within img.casual-portrait{opacity:1}
+    @media(prefers-reduced-motion:reduce){.hero-photo img.casual-portrait{transition:none}}
+    .project.with-thumb .project-thumb{object-fit:cover;background:#f6f7f6}
+  .project-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto}.project-links a{margin-top:0}
+  </style>
+</head>
+<body>
+  <header class="header"><div class="shell header-inner">
+    <a class="logo" href="#top" aria-label="Youngrae Kim home">Youngrae Kim</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu ☰</button>
+    <nav class="nav" id="navigation" aria-label="Main navigation">
+      <a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#about">About</a>
+    </nav>
+  </div></header>
+  <main id="top">
+    <section class="hero"><div class="shell hero-inner">
+      <div class="hero-copy fade">
+        <h1>Youngrae Kim<span>.</span></h1>
+        <p class="hero-status">M.S. Candidate at KAIST</p>
+        <p class="hero-lede">Multimodal AI for<br>Human-Centered Experiences.</p>
+        <div class="actions hero-links">
+          <a href="assets/Youngrae_Kim_CV_2026.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+          <a href="https://github.com/young-rae-kim" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://scholar.google.com/citations?user=azOjPI8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+        </div>
+      </div>
+      <div class="hero-photo fade"><img src="assets/youngrae-profile.jpg" alt="Youngrae Kim" loading="eager"><img class="casual-portrait" src="https://hcitech.org/img/Member/YRK.jpg" alt="" aria-hidden="true" loading="eager"><a class="photo-link" href="https://www.linkedin.com/in/youngrae-kim-59a47a139/" target="_blank" rel="noopener noreferrer" aria-label="Youngrae Kim on LinkedIn"><span>LinkedIn ↗</span></a></div>
+    </div></section>
+    <div class="shell"><div class="section-rule"></div></div>
+    <section class="section news-section" id="news"><div class="shell">
+      <div class="section-title-row fade"><h2>News</h2></div>
+      <div class="news-list fade">
+        <div class="news-item"><time datetime="2026-12">Dec 2026</time><p>Presenting <a href="https://hapact.hcitech.org/" target="_blank" rel="noopener noreferrer">HAPACT</a> at NeurIPS 2026 in Sydney. See you there!</p></div>
+        <div class="news-item"><time datetime="2026-09">Sep 2026</time><p>HAPACT accepted to <a href="https://neurips.cc/" target="_blank" rel="noopener noreferrer">NeurIPS 2026 (Evaluations & Datasets)</a>.</p></div>
+        <div class="news-item"><time datetime="2026-09">Sep 2026</time><p>Led an <a href="https://kaist-ctxai.kr/program/details" target="_blank" rel="noopener noreferrer">AI + XR prototyping tutorial</a> at KAIST CT × AI.</p></div>
+        <div class="news-item"><time datetime="2026-07">Jul 2026</time><p>Presented research at the Google–KAIST Research Meetup.</p></div>
+        <div class="news-item"><time datetime="2026-04">Apr 2026</time><p><a href="https://ftv.hcitech.org/" target="_blank" rel="noopener noreferrer">Finger Tendon Vibration</a> published at ACM CHI 2026.</p></div>
+      </div>
+    </div></section>
+    <section class="section" id="research"><div class="shell">
+      <div class="section-title-row fade"><h2>Research</h2></div>
+      <div class="featured">
+        <article class="feature fade">
+          <div class="feature-media"><img src="assets/hapact-figure.png" alt="HAPACT temporal and SMPL-X impact localization examples from the thesis" loading="eager"></div>
+          <div class="feature-copy">
+            <div class="venue">NeurIPS 2026 · First author</div>
+            <h3>HAPACT: A Benchmark for Human-Centric Physical Impact Localization in Movies</h3>
+            
+            <p class="contribution">Led benchmark design, dataset construction, MLLM baseline training and evaluation.</p>
+            <div class="stats"><span><strong>2,884</strong> video–query pairs</span><span><strong>20,370</strong> frames</span></div>
+            <div class="links"><a class="mini-link" href="https://arxiv.org/abs/2610.22895" target="_blank" rel="noopener noreferrer">Paper ↗</a><a class="mini-link" href="https://hapact.hcitech.org/" target="_blank" rel="noopener noreferrer">Project ↗</a><a class="mini-link" href="https://github.com/HCI-Tech-Lab/HAPACT" target="_blank" rel="noopener noreferrer">Code ↗</a><a class="mini-link" href="https://huggingface.co/datasets/HAPACT/HAPACT-Dataset" target="_blank" rel="noopener noreferrer">Dataset ↗</a><a class="mini-link" href="https://smpl-painter.netlify.app" target="_blank" rel="noopener noreferrer">Annotation Tool ↗</a></div>
+          </div>
+        </article>
+        <details class="demo-accordion fade" id="dataset-examples">
+          <summary><span><strong>Dataset Examples</strong><small>Temporal · 24 FPS &nbsp; / &nbsp; Spatial · SMPL-X vertices</small></span><span class="summary-icon" aria-hidden="true">⌄</span></summary>
+          <div class="demo-body">
+            
+            <!-- Standalone, demo-only viewer; the original project page is not framed. -->
+            <div class="iframe-shell"><iframe data-src="assets/hapact-viewer.html" referrerpolicy="strict-origin-when-cross-origin" title="HAPACT interactive dataset examples: video and SMPL-X annotations" loading="lazy" allow="fullscreen; autoplay; encrypted-media; picture-in-picture"></iframe></div>
+          </div>
+        </details>
+        <article class="feature media-right fade">
+          <div class="feature-media ftv-media"><div class="ftv-image-fallback" aria-hidden="true"><span>Finger Tendon Vibration</span><small>Six VR interaction scenarios</small></div><img src="https://arxiv.org/html/2602.08201v1/fig/Figure7.png" alt="Six VR interaction scenarios from the Finger Tendon Vibration paper" loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="feature-copy">
+            <div class="venue">ACM CHI 2026 · Co-author</div>
+            <h3>Finger Tendon Vibration: Finger Movement Illusions for Immersive Virtual Object Interaction</h3>
+            
+            <p class="contribution">Developed Unity VR interaction scenarios and the user-study protocol.</p>
+            <div class="links"><a class="mini-link" href="https://arxiv.org/abs/2602.08201" target="_blank" rel="noopener noreferrer">Paper ↗</a><a class="mini-link" href="https://ftv.hcitech.org/" target="_blank" rel="noopener noreferrer">Project ↗</a><a class="mini-link" href="https://github.com/young-rae-kim/hand-tendon-illusion-scenes" target="_blank" rel="noopener noreferrer">Unity Code ↗</a><a class="mini-link" href="#ftv-demo">Research Video ↓</a></div>
+          </div>
+        </article>
+        <details class="demo-accordion fade" id="ftv-demo">
+          <summary><span><strong>Research Video</strong></span><span class="summary-icon" aria-hidden="true">⌄</span></summary>
+          <div class="demo-body"><div class="ftv-video"><iframe data-src="https://www.youtube.com/embed/v2W-RMr8XpU?rel=0&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" title="Finger Tendon Vibration research video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div><p class="demo-help">If embedded playback is unavailable, <a href="https://www.youtube.com/watch?v=v2W-RMr8XpU" target="_blank" rel="noopener noreferrer">watch the research video on YouTube ↗</a>.</p></div>
+        </details>
+      </div>
+    </div></section>
+    <section class="section" id="publications"><div class="shell">
+      <div class="section-title-row fade"><h2>Publications</h2></div>
+      <div class="pub-list fade">
+        <article class="pub"><span class="date">2026</span><div><h3>HAPACT: A Benchmark for Human-Centric Physical Impact Localization in Movies</h3><p><strong>Youngrae Kim</strong>, Yejin Jang, Eunho Kim, Youjin Sung, Kun-Woo Song, Sangpil Kim, Sang Ho Yoon · NeurIPS 2026 (E&D)</p></div><a class="pub-ref" href="https://arxiv.org/abs/2610.22895" target="_blank" rel="noopener noreferrer">Paper ↗</a></article>
+        <article class="pub"><span class="date">2026</span><div><h3>Finger Tendon Vibration: Finger Movement Illusions for Immersive Virtual Object Interaction</h3><p>Kun-Woo Song, <strong>Youngrae Kim</strong>, Sang Ho Yoon · CHI 2026</p></div><a class="pub-ref" href="https://arxiv.org/abs/2602.08201" target="_blank" rel="noopener noreferrer">Paper ↗</a></article>
+        <article class="pub"><span class="date">2025</span><div><h3>Visual Grasp Generation for Assisting Teleoperated Grasping</h3><p><strong>Youngrae Kim</strong>, Sang Ho Yoon · KIISE Korea Software Congress (KSC) 2025 Poster</p></div><span class="pub-ref">Poster</span></article>
+        <article class="pub"><span class="date">2024</span><div><h3>Proprioceptive Illusion Haptics Using Finger Tendon Vibration for Virtual Reality Interactions</h3><p>Kun-Woo Song, <strong>Youngrae Kim</strong>, Sang Ho Yoon · KIISE Korea Software Congress (KSC) 2024</p></div><span class="pub-ref">Conference</span></article>
+      </div>
+    </div></section>
+    <section class="section" id="projects"><div class="shell">
+      <div class="section-title-row fade"><h2>Projects</h2></div>
+      
+      <div class="projects fade">
+        <article class="project with-thumb" data-category="ai"><img class="project-thumb" loading="lazy" src="assets/rhetorical-cot-thumb.webp" alt="Rhetorical Function-Aware CoT pipeline from the project report, Figure 1"><div class="tag">Multimodal AI · Spring 2025</div><h3>Rhetorical Function-Aware CoT for Multimodal Meme Metaphor Detection</h3><p>Rhetorical-function CoT for the MET-Meme dataset.</p><a href="assets/GCT700_Rhetorical_CoT_Report.pdf" target="_blank" rel="noopener noreferrer">Report ↗</a></article>
+        <article class="project with-thumb" data-category="ai"><img class="project-thumb" loading="lazy" src="https://raw.githubusercontent.com/young-rae-kim/CS490_Sentimental_Analysis/main/overall_figure.png" alt="Artwork sentiment-classification pipeline" onerror="this.remove()"><div class="tag">Computer Vision · Fall 2022</div><h3>Sentiment Classification of Artworks Based on CNN Architecture</h3><p>CNN-based sentiment classification on WikiArt.</p><a href="https://github.com/young-rae-kim/CS490_Sentimental_Analysis" target="_blank" rel="noopener noreferrer">View code ↗</a></article>
+        <article class="project with-thumb" data-category="ai"><img class="project-thumb" loading="lazy" src="https://raw.githubusercontent.com/young-rae-kim/cs376_final_project/main/model.jpg" alt="Birdcall classification model architecture" onerror="this.remove()"><div class="tag">Audio ML · Spring 2022</div><h3>Birdcall Classifier Using Mel-Spectrograms and CNNs</h3><p>Mel-spectrogram and CNN-based BirdCLEF classifier.</p><a href="https://github.com/young-rae-kim/cs376_final_project" target="_blank" rel="noopener noreferrer">View code ↗</a></article>
+        <article class="project with-thumb" data-category="software"><img class="project-thumb" loading="lazy" src="assets/seek-platform-thumb.webp" alt="SEEK mobile artwork marketplace interface mockups from original team pitch deck"><div class="tag">Web Platform · 2021–2023</div><h3>SEEK: Online-to-Offline Artwork Exhibition Platform</h3><p>Back-end development and operation of an online-to-offline art platform.</p><div class="project-links"><a href="assets/SEEK_Pitch_Deck_Pages_1-27.pdf" target="_blank" rel="noopener noreferrer">Pitch Deck ↗</a><a href="https://www.instagram.com/seek.official__" target="_blank" rel="noopener noreferrer">Official channel ↗</a></div></article>
+      </div>
+    </div></section>
+    <section class="section" id="about"><div class="shell">
+      <div class="section-title-row fade"><h2>About</h2></div>
+      <div class="lower-grid fade">
+        <div><h3>Education</h3><div class="line-item"><strong>M.S. · KAIST</strong><span>Graduate School of Metaverse · 2025–2027 (expected)</span></div><div class="line-item"><strong>B.S. Computer Science · KAIST</strong><span>2017–2023 · magna cum laude</span></div><h3 style="margin-top:34px">Technical skills</h3><div class="skills"><span class="skill">Python / PyTorch</span><span class="skill">C#</span><span class="skill">SQL</span><span class="skill">Multimodal Learning</span><span class="skill">Benchmarks</span><span class="skill">Fine-tuning / LoRA</span><span class="skill">Unity</span><span class="skill">WebXR</span><span class="skill">PyQt</span></div></div>
+        <div><h3>Teaching & mentoring</h3><div class="line-item"><strong>Invited Tutorial · AI + XR Prototyping with XR Blocks</strong><span>KAIST CT × AI · September 2026 · Hands-on Gemini and WebXR tutorial · <a href="https://kaist-ctxai.kr/program/details" target="_blank" rel="noopener noreferrer" style="color:var(--green)">Program ↗</a></span></div><div class="line-item"><strong>Undergraduate Research Internship Mentor</strong><span>December 2025–July 2026</span></div><div class="line-item"><strong>Teaching Assistant · Metaverse Colloquium</strong><span>KAIST · Fall 2025</span></div></div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><div>© <span id="year">2026</span> Youngrae Kim</div><div><a href="#top">Back to top ↑</a></div></div></footer>
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const menuBtn=document.getElementById('menu-toggle'),nav=document.getElementById('navigation');
+    menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduced && 'IntersectionObserver' in window){const io=new IntersectionObserver((entries)=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{rootMargin:'0px 0px -35px 0px',threshold:.04});document.querySelectorAll('.fade').forEach(el=>io.observe(el))}else{document.querySelectorAll('.fade').forEach(el=>el.classList.add('in'))}
+    document.querySelectorAll('.demo-accordion').forEach(d=>{d.addEventListener('toggle',()=>{
+      if(!d.open)return;
+      const f=d.querySelector('iframe[data-src]');
+      if(!f||f.src)return;
+      if(location.protocol==='file:'){
+        const notice=document.createElement('div');
+        notice.className='local-video-notice';
+        notice.style.cssText='padding:24px;color:#465c52;font-size:13px;line-height:1.8;background:#f4f8f5;border-radius:8px';
+        notice.innerHTML='YouTube embeds require an HTTP(S) page URL. Open this site through a local web server instead of opening index.html directly.<br><code>python3 -m http.server 8000</code><br>Then visit <a href="http://localhost:8000">http://localhost:8000</a>.';
+        f.replaceWith(notice);
+        return;
+      }
+      f.src=f.getAttribute('data-src');
+    })});
+    window.addEventListener('message',event=>{
+      if(event.origin!==location.origin||event.data?.type!=='hapact-viewer-height')return;
+      const iframe=document.querySelector('#dataset-examples iframe');
+      if(iframe&&event.source===iframe.contentWindow){
+        iframe.parentElement.style.height=Math.max(480,Math.min(950,Number(event.data.height)+18))+'px';
+      }
+    });
+  </script>
+</body>
+</html>
